@@ -187,7 +187,7 @@ export const register: Register = on => {
       name: 'show_document',
       description: `Shows a local document inline in the terminal, as pages the person can turn through. Accepts PDF, Markdown (.md or .markdown) and Mermaid (.mmd or .mermaid); Mermaid fenced blocks in Markdown become diagrams. Use it when the user asks to see or read a report, a PDF, a Markdown document or a diagram you wrote. The person sees the pages; you do not. Pass path and an optional title. There is no playback: Previous/Next turn pages. PDF needs poppler (pdftoppm, pdfinfo); Markdown and Mermaid also need Chrome or Chromium, with Mermaid shipped offline. ${SCRATCH_NOTE}`,
       inputSchema: IMAGE_INPUT,
-      isDeferred: false,
+      isDeferred: true,
     })
     // Only with a browser to render pages: without one, Claude screenshots
     // with Playwright and uses show_image.
@@ -195,28 +195,28 @@ export const register: Register = on => {
       name: 'show_html',
       description: 'Shows a local HTML file as a static preview inline in the terminal, using Chrome or Chromium. Accepts .html and .htm files. The preview is a fixed 1280 by 800 viewport, not an interactive page: scrolling, forms and sound work only after the person chooses Open page in their browser. Use it for HTML reports, page designs and small artifacts you have made. Pass path and an optional title; changes, summary and previous work as for show_image. No URL navigation. The file may execute scripts while Chrome renders it; use only pages you intend to render. The person sees the preview; you do not.',
       inputSchema: IMAGE_INPUT,
-      isDeferred: false,
+      isDeferred: true,
     })
     await $.tool.register({
       name: 'show_audio',
       description:
         `Plays an audio file to the user, inline in their terminal: the whole clip's waveform with a playhead that follows playback, and Play, scrubbing and skips like the video player. Accepts MP3 and WAV.\n\nUse it without being asked whenever the user asks to hear something: a sound effect, a voice memo, music, a generated track or a text-to-speech clip you have made. Sound plays once the person presses Play, on the machine's speakers.\n\nPass \`path\` and an optional \`title\`; \`changes\` with \`at\` (the second it appears) and \`checks\` mark moments in the clip like in a video. The person hears it; you do not.\n\n${SCRATCH_NOTE}`,
       inputSchema: TOOL_INPUT,
-      isDeferred: false,
+      isDeferred: true,
     })
     await $.tool.register({
       name: 'show_image',
       description:
         `Shows an image file to the user, inline in their terminal. Accepts PNG, JPEG, WebP, GIF and TIFF.\n\nUse it without being asked whenever you have made or changed something visual, before you say the work is done: screenshot a page or component with headless Playwright, or show a design concept, chart, slide or generated image. Do this instead of asking the user to open a file or a localhost URL. Don't use it when nothing visual changed.\n\nWhen the image shows work you changed, also pass \`changes\` (what you changed, a few words each) and \`compare\` (an image of the same view from before the change), so the user can switch between Original, Updated and Compare. Pass \`summary\` only for checks you actually ran. When you show a new version of something you showed earlier, pass \`previous\` with its #id so both stay in the same history.\n\nThe image goes to the user's screen, not to you. Read the file yourself only if you need to check it.\n\n${SCRATCH_NOTE}`,
       inputSchema: IMAGE_INPUT,
-      isDeferred: false,
+      isDeferred: true,
     })
     await $.tool.register({
       name: 'show_video',
       description:
         `Plays a video file to the user, inline in their terminal, in a player that starts on its own. Accepts MP4, MOV, WebM and GIF.\n\nUse it without being asked to show recordings: after building or fixing an interactive feature, record a headless Playwright run that clicks through it and play that, rather than asking the user to try it themselves. Also use it for animations and for ad or film cuts you have made.\n\nWhen the video shows work you changed, pass \`changes\`, each with \`at\` (the second it appears), and \`checks\` for what you tested, also with \`at\`. For a fix, record the same steps on the old version and pass that file as \`compare\` with its own \`compare_checks\`; the two play side by side, in sync. Pass \`summary\` only for checks you actually ran, and \`previous\` with an earlier #id when this is a new version of something you showed.\n\nKeep clips short: they are played as frames, at most 900 at up to 12 per second. You do not see the video.\n\n${SCRATCH_NOTE}`,
       inputSchema: TOOL_INPUT,
-      isDeferred: false,
+      isDeferred: true,
     })
 
     return started
