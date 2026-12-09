@@ -5862,9 +5862,8 @@ export const register: Register = on => {
 // What Claude is told about showing its work, for the state pictures are in now.
 function hintNow() {
   // HTML pages are named only when a browser to render them was found.
-  const audio = " When the user asks to hear something, or you've made audio, play it with show_audio (MP3 or WAV). When the user asks to see or read a report, PDF, Markdown document or Mermaid diagram, show it with show_document (PDF, MD or MMD); the person can turn its pages."
-  if (state.canImage && !state.chrome) return `This terminal shows pictures, videos, audio and documents inline. After visual work, screenshot or record it and show it with show_image or show_video before you say you're done, instead of telling the user to open a file or localhost. For a UI fix, show before and after.${audio}`
-  if (state.canImage) return `This terminal shows pictures, videos, HTML pages, audio and documents inline. After visual work, show it instead of telling the user to open a file or localhost: an image or screenshot with show_image, a recording with show_video, an HTML file with show_html, each before you say you're done. For a UI fix, show before and after.${audio}`
+  const kinds = state.chrome ? 'Pictures, videos, HTML pages, audio and documents' : 'Pictures, videos, audio and documents'
+  if (state.canImage) return `${kinds} passed to the show_* tools appear inline in this terminal. After visual work, show the result instead of pointing the user to a file or localhost.`
   const why = cantDraw(state.drawCause, 'it', 'picture', state.sessionId).claude.replace(/, so the person saw a notice instead of it\./, '.')
   return `show-your-work: pictures, videos, HTML pages, audio and documents can't draw in this session (${why}) Anything shown with show_image, show_video, show_html, show_audio or show_document was not seen: the person saw a notice instead. Don't say they saw it.`
 }
